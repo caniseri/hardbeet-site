@@ -3,11 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#e9163d" />
     <title>HardBeet invitation</title>
     <link rel="stylesheet" href="./styles.css" />
-    <script src="./invite-locales.js" defer></script>
-    <script src="./invite.js" defer></script>
+    <script src="./invite-locales.js?v=2" defer></script>
+    <script src="./invite.js?v=2" defer></script>
     <style>
       * { box-sizing: border-box; }
       body {
@@ -15,30 +17,31 @@
         min-height: 100vh;
         display: grid;
         place-items: center;
-        padding: 24px;
+        padding: 24px 20px;
         color: #101114;
         background: #f5f6f8;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
-      main { width: min(100%, 520px); }
-      .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+      main { width: min(100%, 480px); min-width: 0; overflow-wrap: anywhere; }
+      .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; font-size: 19px; }
+      .brand strong { flex: 1; }
       .mark {
         width: 42px; height: 42px; display: grid; place-items: center;
         color: white; background: #e9163d; border-radius: 8px; font-weight: 900;
       }
       h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.15; letter-spacing: 0; }
-      h2 { margin-top: 28px; }
-      p { color: #4f545d; font-size: 17px; line-height: 1.55; }
+      h2 { margin: 26px 0 8px; font-size: 21px; line-height: 1.3; }
+      p { color: #4f545d; font-size: 17px; line-height: 1.5; margin: 0 0 18px; }
+      .fallback { margin-top: 24px; border-top: 1px solid #d9dce2; padding-top: 20px; }
       .code {
-        margin: 28px 0 18px; padding: 18px; text-align: center;
-        border: 1px solid #d9dce2; border-radius: 8px; background: white;
-        font: 800 30px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+        margin: 0 0 12px; text-align: center;
+        font: 700 24px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
         letter-spacing: 0; direction: ltr; user-select: all; overflow-wrap: anywhere;
       }
       .button {
         min-height: 54px; display: flex; align-items: center; justify-content: center;
         width: 100%; padding: 12px 18px; border-radius: 8px;
-        color: white; background: #e9163d; font-size: 17px; font-weight: 750;
+        color: white; background: #c71132; font-size: 17px; font-weight: 750;
         text-decoration: none;
       }
       .stores {
@@ -47,7 +50,7 @@
       }
       .store {
         min-height: 50px; display: flex; align-items: center; justify-content: center;
-        padding: 10px 14px; border: 1px solid #cfd2d8; border-radius: 8px;
+        padding: 10px 8px; border: 1px solid #cfd2d8; border-radius: 8px;
         color: #101114; background: white; font-size: 15px; font-weight: 700;
         text-align: center; text-decoration: none;
       }
@@ -55,51 +58,60 @@
       nav { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; }
       nav a { color: #4f545d; }
       select, button { font: inherit; }
-      select { min-height: 48px; max-width: 100%; margin: 8px 0 24px; padding: 8px; }
+      select { min-height: 44px; max-width: 45%; font-size: 16px; padding: 4px;
+        border: 1px solid #cfd2d8; border-radius: 6px; background: white; color: #101114; }
+      #status:empty, #invalid:empty, [hidden] { display: none; }
+      #invalid { color: #a90f2b; }
       .button { border: 0; text-align: center; }
       .button[aria-disabled="true"], button:disabled { background: #e5e7eb; color: #4f545d; }
       #copy { width: 100%; margin: 0 0 12px; cursor: pointer; }
       [dir="rtl"] .brand { direction: ltr; }
-      @media (max-width: 390px) {
+      [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] p, [dir="rtl"] button,
+      [dir="rtl"] .button { line-height: 2; }
+      [dir="rtl"] select { direction: rtl; }
+      @media (max-width: 340px) {
         .stores { grid-template-columns: 1fr; }
+        .brand { flex-wrap: wrap; }
       }
     </style>
   </head>
   <body>
     <main>
-      <div class="brand"><svg class="mark" width="42" height="42" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#E9163D"/><path d="M614 123L256 553H481L389 922L788 410H563L614 123Z" fill="#050608"/></svg><strong>HardBeet</strong></div>
-      <label for="language" data-copy="language">Language</label>
-      <select id="language"></select>
+      <div class="brand">
+        <svg class="mark" width="42" height="42" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#E9163D"/><path d="M614 123L256 553H481L389 922L788 410H563L614 123Z" fill="#050608"/></svg>
+        <strong>HardBeet</strong>
+        <select id="language" aria-label="Language"></select>
+      </div>
       <h1 data-copy="title">Review your invitation</h1>
       <p data-copy="intro">
         Open HardBeet to see the person's name and exactly who will share a daily check-in
         before you accept anything.
       </p>
-      <div class="code" id="code" aria-live="polite">------</div>
-      <button class="store" id="copy" data-copy="copy" disabled>Copy invitation code</button>
-      <p id="status" role="status" aria-live="polite"></p>
-      <h2 data-copy="install">Find HardBeet in your app store</h2>
-      <p data-copy="availability">HardBeet is in final testing. Store availability may vary; existing testers can open their installed app.</p>
+      <p id="invalid" role="alert"></p>
+      <a class="button" id="open" data-copy="open" aria-disabled="true" hidden>Open HardBeet</a>
+      <h2 data-copy="install">Need the app?</h2>
+      <p id="return" data-copy="availability" hidden>After installing, tap the original invitation link again or return here and tap Open HardBeet.</p>
       <div class="stores" aria-label="Install HardBeet">
-        <a class="store" href="https://apps.apple.com/app/id6790265422">
-          App Store · iPhone
-        </a>
+        <a class="store" href="https://apps.apple.com/app/id6790265422">App Store</a>
         <a
           class="store"
+          id="play"
           href="https://play.google.com/store/apps/details?id=app.hardbeet.mobile"
-        >
-          Google Play · Android
-        </a>
+        >Google Play</a>
       </div>
-      <p data-copy="instructions">Copy this invitation code before installing. After installation, return here and open HardBeet, or enter the code after signing in. This is not your emailed sign-in code.</p>
-      <a class="button" id="open" data-copy="open" aria-disabled="true">Open HardBeet</a>
+      <div class="fallback" id="fallback" hidden>
+        <p data-copy="instructions">Or choose “I have an invitation” in HardBeet and enter the code below. This is not your email sign-in code.</p>
+        <div class="code" id="code" dir="ltr"></div>
+        <button class="store" id="copy" data-copy="copy" disabled>Copy invitation code</button>
+        <p id="status" role="status"></p>
+      </div>
       <noscript><p>Please open HardBeet and enter the invitation code from your message. This page needs JavaScript to read the code from the link.</p></noscript>
-      <p class="fine">Need help? Email <a href="mailto:support@gethardbeet.com">support@gethardbeet.com</a>.</p>
-      <p class="fine">
+      <p class="fine" lang="en" dir="ltr">Need help? Email <a href="mailto:support@gethardbeet.com">support@gethardbeet.com</a>.</p>
+      <p class="fine" lang="en" dir="ltr">
         HardBeet is operated by
         <a href="https://www.elsebranch.com">ElseBranch Inc.</a>
       </p>
-      <nav aria-label="HardBeet links">
+      <nav aria-label="HardBeet links" lang="en" dir="ltr">
         <a href="./index.html">Home</a>
         <a id="legal-privacy" href="./privacy.html">Privacy</a>
         <a id="legal-terms" href="./terms.html">Terms</a>

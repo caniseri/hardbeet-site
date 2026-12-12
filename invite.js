@@ -17,8 +17,10 @@ const HardBeetInvitation = (() => {
     return "en";
   }
   function readToken(search) {
-    const raw = (new URLSearchParams(search).get("token") || "").trim().toUpperCase();
-    return /^[A-Z0-9]{6,10}$/.test(raw) ? raw : null;
+    const tokens = new URLSearchParams(search).getAll("token");
+    const raw = (tokens[0] || "").trim();
+    return tokens.length === 1 && /^[a-zA-Z0-9]{6,10}$/.test(raw) && !/^\d{6}$/.test(raw)
+      ? raw.toUpperCase() : null;
   }
   function mount(doc, browser, copy) {
     const token = readToken(browser.location.search);
@@ -43,14 +45,22 @@ const HardBeetInvitation = (() => {
       doc.documentElement.dir = language === "ur" ? "rtl" : "ltr";
       doc.title = `${text.title} | HardBeet`;
       select.value = language;
+      select.setAttribute("aria-label", text.language);
       for (const document of ["privacy", "terms", "delete-account"]) {
         const link = doc.getElementById(`legal-${document}`);
         if (link) link.href = language === "en" ? `./${document}.html` : `./legal/${language}/${document}.html`;
       }
       for (const element of doc.querySelectorAll("[data-copy]")) element.textContent = text[element.dataset.copy];
-      doc.getElementById("code").textContent = token || "------";
+      doc.getElementById("code").textContent = token || "";
+      doc.getElementById("invalid").textContent = token ? "" : text.invalid;
+      doc.getElementById("fallback").hidden = !token;
+      doc.getElementById("return").hidden = !token;
+      open.hidden = !token;
       copyButton.disabled = !token;
       if (token) {
+        // A constant first-launch hint. The invitation itself stays out of the store URL.
+        doc.getElementById("play").href =
+          "https://play.google.com/store/apps/details?id=app.hardbeet.mobile&referrer=hardbeet_invite%3D1";
         open.href = `hardbeet://invite?token=${encodeURIComponent(token)}`;
         open.removeAttribute("aria-disabled");
         open.tabIndex = 0;
@@ -59,7 +69,7 @@ const HardBeetInvitation = (() => {
         open.setAttribute("aria-disabled", "true");
         open.tabIndex = -1;
       }
-      status.textContent = token ? "" : text.invalid;
+      status.textContent = "";
     }
     select.addEventListener("change", () => {
       language = select.value;
