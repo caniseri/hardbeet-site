@@ -8,9 +8,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "Could not copy. Select the code above and copy it manually.",
     "open": "Open HardBeet",
     "invalid": "This link does not contain a valid invitation code. Ask the sender for a new link.",
-    "install": "Find HardBeet in your app store",
-    "instructions": "Copy this invitation code before installing. After installation, return here and open HardBeet, or enter the code after signing in. This is not your emailed sign-in code.",
-    "availability": "HardBeet is in final testing. Store availability may vary; existing testers can open their installed app.",
+    "install": "Need the app?",
+    "instructions": "Or choose “I have an invitation” in HardBeet and enter the code below. This is not your email sign-in code.",
+    "availability": "After installing, tap the original invitation link again or return here and tap “Open HardBeet”.",
     "language": "Language"
   },
   "nl": {
@@ -21,9 +21,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "Kopiëren is niet gelukt. Selecteer de code hierboven en kopieer deze zelf.",
     "open": "HardBeet openen",
     "invalid": "Deze link bevat geen geldige uitnodigingscode. Vraag de afzender om een nieuwe link.",
-    "install": "Zoek HardBeet in je appwinkel",
-    "instructions": "Kopieer deze uitnodigingscode vóór het installeren. Keer daarna hier terug en open HardBeet, of voer de code na het inloggen in. Dit is niet de inlogcode uit je e-mail.",
-    "availability": "HardBeet wordt nog getest. Beschikbaarheid kan per appwinkel verschillen; testers kunnen hun geïnstalleerde app openen.",
+    "install": "Heb je de app nog niet?",
+    "instructions": "Of kies ‘Ik heb een uitnodiging’ in HardBeet en voer de code hieronder in. Dit is niet de inlogcode uit je e-mail.",
+    "availability": "Tik na de installatie opnieuw op de uitnodigingslink of kom hier terug en tik op ‘HardBeet openen’.",
     "language": "Taal"
   },
   "tr": {
@@ -34,9 +34,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "Kopyalanamadı. Yukarıdaki kodu seçip elle kopyalayın.",
     "open": "HardBeet'i aç",
     "invalid": "Bu bağlantıda geçerli bir davet kodu yok. Gönderenden yeni bir bağlantı isteyin.",
-    "install": "Uygulama mağazanızda HardBeet'i bulun",
-    "instructions": "Yüklemeden önce bu davet kodunu kopyalayın. Yükledikten sonra buraya dönüp HardBeet'i açın veya giriş yaptıktan sonra kodu girin. Bu, e-postayla gelen giriş kodunuz değildir.",
-    "availability": "HardBeet son test aşamasında. Mağazalarda kullanılabilirlik değişebilir; mevcut test kullanıcıları yüklü uygulamayı açabilir.",
+    "install": "Uygulama yüklü değil mi?",
+    "instructions": "Alternatif olarak HardBeet’te “Bir davetim var” seçeneğine dokunup aşağıdaki kodu girin. Bu, e-postayla gelen giriş kodu değildir.",
+    "availability": "Yükledikten sonra davet bağlantısına tekrar dokunun veya bu sayfaya dönüp “HardBeet'i aç” seçeneğine dokunun.",
     "language": "Dil"
   },
   "de": {
@@ -47,9 +47,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "Kopieren fehlgeschlagen. Markiere den Code oben und kopiere ihn selbst.",
     "open": "HardBeet öffnen",
     "invalid": "Dieser Link enthält keinen gültigen Einladungscode. Bitte den Absender um einen neuen Link.",
-    "install": "HardBeet im App-Store finden",
-    "instructions": "Kopiere diesen Einladungscode vor der Installation. Kehre danach hierher zurück und öffne HardBeet oder gib den Code nach der Anmeldung ein. Dies ist nicht dein Anmeldecode aus der E-Mail.",
-    "availability": "HardBeet wird abschließend getestet. Die Verfügbarkeit im Store kann variieren; Tester können ihre installierte App öffnen.",
+    "install": "App noch nicht installiert?",
+    "instructions": "Oder wähle in HardBeet „Ich habe eine Einladung“ und gib den folgenden Code ein. Das ist nicht der Anmeldecode aus deiner E-Mail.",
+    "availability": "Tippe nach der Installation erneut auf den Einladungslink oder kehre hierher zurück und tippe auf „HardBeet öffnen“.",
     "language": "Sprache"
   },
   "fr": {
@@ -60,9 +60,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "Copie impossible. Sélectionnez le code ci-dessus et copiez-le manuellement.",
     "open": "Ouvrir HardBeet",
     "invalid": "Ce lien ne contient pas de code d'invitation valide. Demandez un nouveau lien à l'expéditeur.",
-    "install": "Trouver HardBeet dans votre boutique d'applications",
-    "instructions": "Copiez ce code d'invitation avant l'installation. Ensuite, revenez ici et ouvrez HardBeet, ou saisissez le code après la connexion. Ce n'est pas le code de connexion reçu par e-mail.",
-    "availability": "HardBeet est en phase finale de test. La disponibilité peut varier ; les testeurs peuvent ouvrir leur application installée.",
+    "install": "Besoin de l’application ?",
+    "instructions": "Vous pouvez aussi choisir « J’ai une invitation » dans HardBeet et saisir le code ci-dessous. Ce n’est pas le code de connexion reçu par e-mail.",
+    "availability": "Après l’installation, touchez à nouveau le lien d’invitation ou revenez ici et touchez « Ouvrir HardBeet ».",
     "language": "Langue"
   },
   "es": {
@@ -73,9 +73,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "No se pudo copiar. Selecciona el código de arriba y cópialo manualmente.",
     "open": "Abrir HardBeet",
     "invalid": "Este enlace no contiene un código de invitación válido. Pide al remitente un enlace nuevo.",
-    "install": "Busca HardBeet en tu tienda de aplicaciones",
-    "instructions": "Copia este código de invitación antes de instalar. Después, vuelve aquí y abre HardBeet, o introduce el código tras iniciar sesión. No es el código de acceso que recibes por correo.",
-    "availability": "HardBeet está en las pruebas finales. La disponibilidad puede variar; los participantes pueden abrir la aplicación instalada.",
+    "install": "¿Necesitas la aplicación?",
+    "instructions": "También puedes elegir «Tengo una invitación» en HardBeet e introducir el código de abajo. No es el código de acceso del correo.",
+    "availability": "Después de instalarla, toca de nuevo el enlace de invitación o vuelve aquí y toca «Abrir HardBeet».",
     "language": "Idioma"
   },
   "fil": {
@@ -86,9 +86,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "Hindi makopya. Piliin ang code sa itaas at kopyahin ito nang manu-mano.",
     "open": "Buksan ang HardBeet",
     "invalid": "Walang wastong code ng imbitasyon sa link na ito. Humingi ng bagong link sa nagpadala.",
-    "install": "Hanapin ang HardBeet sa iyong app store",
-    "instructions": "Kopyahin ang code ng imbitasyon bago mag-install. Pagkatapos, bumalik dito at buksan ang HardBeet, o ilagay ang code matapos mag-sign in. Hindi ito ang sign-in code na ipinadala sa email.",
-    "availability": "Nasa huling yugto ng pagsubok ang HardBeet. Maaaring mag-iba ang availability sa store; mabubuksan ng mga tester ang naka-install nilang app.",
+    "install": "Wala pa ang app?",
+    "instructions": "O piliin ang “May imbitasyon ako” sa HardBeet at ilagay ang code sa ibaba. Hindi ito ang sign-in code sa email.",
+    "availability": "Pagkatapos mag-install, i-tap ulit ang link ng imbitasyon o bumalik dito at i-tap ang “Buksan ang HardBeet”.",
     "language": "Wika"
   },
   "hi": {
@@ -99,9 +99,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "कॉपी नहीं हो सका। ऊपर का कोड चुनकर स्वयं कॉपी करें।",
     "open": "HardBeet खोलें",
     "invalid": "इस लिंक में मान्य निमंत्रण कोड नहीं है। भेजने वाले से नया लिंक माँगें।",
-    "install": "अपने ऐप स्टोर में HardBeet खोजें",
-    "instructions": "इंस्टॉल करने से पहले यह निमंत्रण कोड कॉपी करें। फिर यहाँ लौटकर HardBeet खोलें, या साइन इन के बाद कोड दर्ज करें। यह ईमेल से मिला साइन-इन कोड नहीं है।",
-    "availability": "HardBeet की अंतिम जाँच चल रही है। स्टोर में उपलब्धता अलग हो सकती है; परीक्षक अपना इंस्टॉल किया हुआ ऐप खोल सकते हैं।",
+    "install": "ऐप नहीं है?",
+    "instructions": "या HardBeet में “मेरे पास निमंत्रण है” चुनकर नीचे दिया गया कोड डालें। यह ईमेल में मिला साइन-इन कोड नहीं है।",
+    "availability": "इंस्टॉल करने के बाद निमंत्रण के लिंक पर फिर से टैप करें या यहाँ लौटकर “HardBeet खोलें” पर टैप करें।",
     "language": "भाषा"
   },
   "id": {
@@ -112,9 +112,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "Tidak dapat menyalin. Pilih kode di atas dan salin secara manual.",
     "open": "Buka HardBeet",
     "invalid": "Tautan ini tidak berisi kode undangan yang valid. Minta tautan baru kepada pengirim.",
-    "install": "Temukan HardBeet di toko aplikasi Anda",
-    "instructions": "Salin kode undangan sebelum memasang aplikasi. Setelah itu, kembali ke sini dan buka HardBeet, atau masukkan kode setelah masuk. Ini bukan kode masuk dari email.",
-    "availability": "HardBeet sedang menjalani pengujian akhir. Ketersediaan di toko dapat berbeda; penguji dapat membuka aplikasi yang sudah terpasang.",
+    "install": "Belum punya aplikasi?",
+    "instructions": "Atau pilih “Saya punya undangan” di HardBeet dan masukkan kode di bawah ini. Ini bukan kode masuk dari email.",
+    "availability": "Setelah menginstal, ketuk lagi tautan undangan atau kembali ke sini dan ketuk “Buka HardBeet”.",
     "language": "Bahasa"
   },
   "ko": {
@@ -125,9 +125,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "복사하지 못했습니다. 위 코드를 선택해 직접 복사하세요.",
     "open": "HardBeet 열기",
     "invalid": "이 링크에 유효한 초대 코드가 없습니다. 보낸 사람에게 새 링크를 요청하세요.",
-    "install": "앱 스토어에서 HardBeet 찾기",
-    "instructions": "설치 전에 초대 코드를 복사하세요. 설치 후 여기로 돌아와 HardBeet을 열거나 로그인 후 코드를 입력하세요. 이메일로 받은 로그인 코드와는 다릅니다.",
-    "availability": "HardBeet은 최종 테스트 중입니다. 스토어별 이용 가능 여부는 다를 수 있습니다. 기존 테스터는 설치된 앱을 열 수 있습니다.",
+    "install": "앱이 없으신가요?",
+    "instructions": "또는 HardBeet에서 ‘초대장이 있어요’를 선택하고 아래 코드를 입력하세요. 이메일로 받은 로그인 코드가 아닙니다.",
+    "availability": "설치 후 초대 링크를 다시 누르거나 여기로 돌아와 ‘HardBeet 열기’를 누르세요.",
     "language": "언어"
   },
   "zh-Hans": {
@@ -138,9 +138,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "无法复制。请选择上方代码并手动复制。",
     "open": "打开 HardBeet",
     "invalid": "此链接不包含有效的邀请码。请向发送者索取新链接。",
-    "install": "在您的应用商店中查找 HardBeet",
-    "instructions": "安装前请复制此邀请码。安装后返回此页面打开 HardBeet，或登录后输入邀请码。这不是通过电子邮件收到的登录验证码。",
-    "availability": "HardBeet 正在进行最终测试。应用商店的可用情况可能不同；现有测试者可以打开已安装的应用。",
+    "install": "还没安装应用？",
+    "instructions": "您也可以在 HardBeet 中选择“我有邀请”，输入下方的邀请码。这不是电子邮件中的登录验证码。",
+    "availability": "安装后，请再次点击原邀请链接，或返回此处点击“打开 HardBeet”。",
     "language": "语言"
   },
   "th": {
@@ -151,9 +151,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "คัดลอกไม่ได้ เลือกรหัสด้านบนแล้วคัดลอกด้วยตนเอง",
     "open": "เปิด HardBeet",
     "invalid": "ลิงก์นี้ไม่มีรหัสเชิญที่ถูกต้อง ขอให้ผู้ส่งส่งลิงก์ใหม่",
-    "install": "ค้นหา HardBeet ในร้านแอปของคุณ",
-    "instructions": "คัดลอกรหัสเชิญก่อนติดตั้ง หลังติดตั้งให้กลับมาที่นี่แล้วเปิด HardBeet หรือกรอกรหัสหลังลงชื่อเข้าใช้ รหัสนี้ไม่ใช่รหัสลงชื่อเข้าใช้ที่ได้รับทางอีเมล",
-    "availability": "HardBeet อยู่ระหว่างการทดสอบขั้นสุดท้าย ความพร้อมในร้านแอปอาจแตกต่างกัน ผู้ทดสอบเดิมเปิดแอปที่ติดตั้งไว้ได้",
+    "install": "ยังไม่มีแอปใช่ไหม",
+    "instructions": "หรือเลือก “ฉันมีคำเชิญ” ใน HardBeet แล้วกรอกรหัสด้านล่าง รหัสนี้ไม่ใช่รหัสเข้าสู่ระบบจากอีเมล",
+    "availability": "หลังติดตั้ง ให้แตะลิงก์คำเชิญเดิมอีกครั้ง หรือกลับมาที่นี่แล้วแตะ “เปิด HardBeet”",
     "language": "ภาษา"
   },
   "ur": {
@@ -164,9 +164,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "کاپی نہیں ہو سکا۔ اوپر کا کوڈ منتخب کر کے خود کاپی کریں۔",
     "open": "HardBeet کھولیں",
     "invalid": "اس لنک میں درست دعوت کا کوڈ نہیں ہے۔ بھیجنے والے سے نیا لنک مانگیں۔",
-    "install": "اپنے ایپ اسٹور میں HardBeet تلاش کریں",
-    "instructions": "انسٹال کرنے سے پہلے دعوت کا کوڈ کاپی کریں۔ پھر یہاں واپس آ کر HardBeet کھولیں، یا سائن ان کے بعد کوڈ درج کریں۔ یہ ای میل سے ملنے والا سائن اِن کوڈ نہیں ہے۔",
-    "availability": "HardBeet آخری جانچ کے مرحلے میں ہے۔ اسٹور میں دستیابی مختلف ہو سکتی ہے؛ موجودہ ٹیسٹر انسٹال شدہ ایپ کھول سکتے ہیں۔",
+    "install": "ایپ انسٹال نہیں ہے؟",
+    "instructions": "یا HardBeet میں ”میرے پاس دعوت ہے“ منتخب کریں اور نیچے دیا گیا کوڈ درج کریں۔ یہ ای میل میں ملنے والا سائن ان کوڈ نہیں ہے۔",
+    "availability": "انسٹال کرنے کے بعد دعوت کے اصل لنک پر دوبارہ ٹیپ کریں یا یہاں واپس آ کر ”HardBeet کھولیں“ پر ٹیپ کریں۔",
     "language": "زبان"
   },
   "vi": {
@@ -177,9 +177,9 @@ const HardBeetInviteCopy = {
     "copyFailed": "Không thể sao chép. Chọn mã phía trên rồi sao chép thủ công.",
     "open": "Mở HardBeet",
     "invalid": "Liên kết này không có mã mời hợp lệ. Hãy nhờ người gửi cung cấp liên kết mới.",
-    "install": "Tìm HardBeet trong cửa hàng ứng dụng",
-    "instructions": "Sao chép mã mời trước khi cài đặt. Sau đó quay lại đây và mở HardBeet, hoặc nhập mã sau khi đăng nhập. Đây không phải mã đăng nhập được gửi qua email.",
-    "availability": "HardBeet đang trong giai đoạn thử nghiệm cuối. Tình trạng trên cửa hàng có thể khác nhau; người thử nghiệm có thể mở ứng dụng đã cài.",
+    "install": "Bạn chưa có ứng dụng?",
+    "instructions": "Hoặc chọn “Tôi có lời mời” trong HardBeet và nhập mã bên dưới. Đây không phải mã đăng nhập trong email.",
+    "availability": "Sau khi cài đặt, hãy nhấn lại vào liên kết mời ban đầu hoặc quay lại đây và nhấn “Mở HardBeet”.",
     "language": "Ngôn ngữ"
   }
 };
