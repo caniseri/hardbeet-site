@@ -3,1220 +3,333 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>HardBeet — Know when to reach out, without watching someone</title>
-    <meta name="description" content="HardBeet is a daily check-in agreement between independent loved ones. One-way or mutual, with anonymous reach-out coordination and no location sharing.">
-    <meta property="og:title" content="HardBeet — Know when to reach out, without watching someone">
-    <meta property="og:description" content="A daily check-in agreement between independent loved ones. One-way or mutual. HardBeet never receives your device location.">
+    <title>HardBeet | Free daily check-ins for loved ones</title>
+    <meta name="description" content="Check in with one tap. HardBeet helps you and your loved ones know when to reach out, without sharing your location. Free for iPhone and Android.">
+    <link rel="canonical" href="https://gethardbeet.com/">
+    <meta property="og:title" content="HardBeet | Daily check-ins for loved ones">
+    <meta property="og:description" content="One tap a day. No location tracking. Free for iPhone and Android.">
     <meta property="og:url" content="https://gethardbeet.com/">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="https://gethardbeet.com/assets/coast.webp">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='224' fill='%23E9163D'/%3E%3Cpath d='M614 123L256 553H481L389 922L788 410H563L614 123Z' fill='%23050608'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="./styles.css">
-    <style>
-      :root {
-        --lp-paper: #F5F5F7;
-        --lp-deep: #ECECF0;
-        --lp-ink: #111114;
-        --lp-muted: #555A62;
-        --lp-line: #D6D6DC;
-        --lp-card: #FFFFFF;
-        --lp-crimson: #E9163D;
-        --lp-crimson-dark: #8F1028;
-        --lp-ok: #007A4D;
-        --lp-ok-soft: #E4F3EC;
-        --lp-mist: #FFF1F3;
-      }
-
-      html { scroll-behavior: smooth; }
-
-      .lp section[id] { scroll-margin-top: 72px; }
-
-      body {
-        margin: 0;
-        background: var(--lp-paper);
-        color: var(--lp-ink);
-        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      .lp * { box-sizing: border-box; }
-      .lp a { font-weight: 600; }
-
-      .lp .wrap {
-        width: min(1080px, calc(100% - 40px));
-        margin: 0 auto;
-      }
-
-      /* ---------- Top bar ---------- */
-      .lp-header {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        background: rgba(245, 245, 247, 0.85);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border-bottom: 1px solid var(--lp-line);
-      }
-
-      .lp-header .wrap {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 14px 0;
-      }
-
-      .lp-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        text-decoration: none;
-        color: var(--lp-ink);
-      }
-
-      .lp-brand svg { display: block; border-radius: 9px; }
-
-      .lp-brand strong {
-        font-size: 17px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-      }
-
-      .lp-nav {
-        display: flex;
-        align-items: center;
-        gap: 22px;
-      }
-
-      .lp-nav a {
-        color: var(--lp-muted);
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-      }
-
-      .lp-nav a:hover { color: var(--lp-ink); }
-
-      .lp-nav .lp-cta {
-        color: #fff;
-        background: var(--lp-ink);
-        border-radius: 999px;
-        padding: 9px 18px;
-      }
-
-      .lp-nav .lp-cta:hover { background: #000; color: #fff; }
-
-      @media (max-width: 720px) {
-        .lp-nav a:not(.lp-cta) { display: none; }
-      }
-
-      /* ---------- Hero ---------- */
-      .lp-hero { position: relative; overflow: hidden; }
-
-      .lp-hero .wrap {
-        position: relative;
-        display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-        align-items: center;
-        gap: 48px;
-        padding: 72px 0 96px;
-      }
-
-      .lp-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--lp-crimson-dark);
-        background: var(--lp-mist);
-        border: 1px solid #F7CDD6;
-        border-radius: 999px;
-        padding: 6px 14px;
-        margin-bottom: 22px;
-      }
-
-      .lp-hero h1 {
-        margin: 0 0 18px;
-        font-size: clamp(38px, 5.6vw, 62px);
-        line-height: 1.04;
-        letter-spacing: -0.03em;
-        font-weight: 800;
-      }
-
-      .lp-hero h1 em {
-        font-style: normal;
-        color: var(--lp-crimson);
-      }
-
-      .lp-lede {
-        margin: 0 0 30px;
-        max-width: 520px;
-        color: var(--lp-muted);
-        font-size: 18px;
-      }
-
-      /* ---------- Store badges ---------- */
-      .lp-badges {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .lp-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 11px;
-        background: var(--lp-ink);
-        color: #fff;
-        border-radius: 12px;
-        padding: 10px 18px 10px 14px;
-        text-decoration: none;
-        cursor: pointer;
-        user-select: none;
-      }
-
-      .lp-badge:hover { background: #343438; }
-      .lp-badge:focus-visible { outline: 3px solid var(--lp-ink); outline-offset: 4px; }
-      .lp-badge svg { display: block; }
-
-      .lp-badge .lines { display: flex; flex-direction: column; line-height: 1.2; text-align: left; }
-      .lp-badge .lines small { font-size: 10.5px; font-weight: 600; opacity: 0.8; letter-spacing: 0.02em; }
-      .lp-badge .lines span { font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
-
-      .lp-soon-note {
-        width: 100%;
-        margin: 6px 0 0;
-        font-size: 13.5px;
-        color: var(--lp-muted);
-      }
-
-      /* ---------- Phone mockups ---------- */
-      .lp-phones {
-        position: relative;
-        min-height: 560px;
-      }
-
-      .lp-phone {
-        width: 272px;
-        background: var(--lp-ink);
-        border-radius: 42px;
-        padding: 9px;
-        box-shadow: 0 24px 60px rgba(17, 17, 20, 0.18);
-      }
-
-      .lp-phone .screen {
-        background: var(--lp-paper);
-        border-radius: 34px;
-        overflow: hidden;
-        font-size: 12px;
-      }
-
-      .lp-phone.front {
-        position: absolute;
-        left: 0;
-        top: 40px;
-        z-index: 2;
-      }
-
-      .lp-phone.back {
-        position: absolute;
-        right: 0;
-        top: 0;
-        transform: scale(0.94);
-        transform-origin: top right;
-        opacity: 0.96;
-      }
-
-      .lp-statusbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 18px 4px;
-        font-size: 11px;
-        font-weight: 700;
-      }
-
-      .lp-statusbar .dots { display: inline-flex; gap: 3px; }
-      .lp-statusbar .dots i {
-        width: 4px; height: 4px; border-radius: 50%;
-        background: var(--lp-ink); display: inline-block;
-      }
-
-      .lp-appbar { padding: 10px 16px 2px; }
-      .lp-appbar h3 {
-        margin: 0;
-        font-size: 19px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-      }
-      .lp-appbar p {
-        margin: 3px 0 0;
-        font-size: 11px;
-        color: var(--lp-muted);
-      }
-
-      .lp-card {
-        background: var(--lp-card);
-        border: 1px solid var(--lp-line);
-        border-radius: 14px;
-        margin: 12px 12px;
-        padding: 14px;
-      }
-
-      .lp-card .row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-      }
-
-      .lp-card h4 {
-        margin: 0;
-        font-size: 13px;
-        font-weight: 800;
-        white-space: nowrap;
-      }
-
-      .lp-chip {
-        font-size: 10px;
-        font-weight: 700;
-        color: var(--lp-muted);
-        background: var(--lp-deep);
-        border-radius: 999px;
-        padding: 3px 9px;
-        white-space: nowrap;
-      }
-
-      .lp-checkin-btn {
-        margin: 13px 0 10px;
-        background: var(--lp-crimson);
-        color: #fff;
-        border-radius: 12px;
-        text-align: center;
-        font-size: 14.5px;
-        font-weight: 800;
-        padding: 13px 10px;
-        box-shadow: 0 8px 18px rgba(233, 22, 61, 0.28);
-      }
-
-      .lp-caption {
-        margin: 0;
-        font-size: 10.5px;
-        line-height: 1.5;
-        color: var(--lp-muted);
-      }
-
-      .lp-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        font-size: 10px;
-        font-weight: 800;
-        border-radius: 999px;
-        padding: 4px 8px;
-        white-space: nowrap;
-      }
-
-      .lp-pill.ok { background: var(--lp-ok-soft); color: var(--lp-ok); }
-
-      .lp-avatar {
-        width: 30px; height: 30px;
-        border-radius: 50%;
-        background: var(--lp-deep);
-        color: var(--lp-ink);
-        display: inline-grid;
-        place-items: center;
-        font-size: 12px;
-        font-weight: 800;
-        flex: none;
-      }
-
-      .lp-person { display: flex; align-items: center; gap: 9px; }
-      .lp-person b { font-size: 13px; white-space: nowrap; }
-      .lp-person small { display: block; font-size: 10px; color: var(--lp-muted); white-space: nowrap; }
-
-      .lp-next {
-        margin: 10px 0 0;
-        padding-top: 9px;
-        border-top: 1px solid var(--lp-line);
-        font-size: 10.5px;
-        color: var(--lp-muted);
-      }
-
-      @media (max-width: 900px) {
-        .lp-hero .wrap {
-          grid-template-columns: 1fr;
-          padding: 52px 0 64px;
-          gap: 40px;
-        }
-        .lp-phones {
-          min-height: 0;
-          display: flex;
-          justify-content: center;
-          gap: 16px;
-          flex-wrap: wrap;
-        }
-        .lp-phone.front, .lp-phone.back {
-          position: static;
-          transform: none;
-        }
-        .lp-phone.front { order: -1; }
-      }
-
-      @media (max-width: 720px) {
-        .lp-hero .wrap {
-          padding: 32px 0 36px;
-          gap: 24px;
-        }
-
-        .lp-lede {
-          margin-bottom: 22px;
-          font-size: 16px;
-        }
-
-        .lp-phones {
-          height: 156px;
-          overflow: hidden;
-          align-items: flex-start;
-        }
-
-        .lp-phone.back { display: none; }
-
-        .lp-phone.front {
-          flex: none;
-          transform: scale(0.72);
-          transform-origin: top center;
-        }
-      }
-
-      /* ---------- Sections ---------- */
-      .lp-section { padding: 84px 0; }
-      .lp-section.alt { background: var(--lp-card); border-block: 1px solid var(--lp-line); }
-
-      /* ---------- Current app preview ---------- */
-      .lp-preview {
-        padding: 84px 0 92px;
-        color: #FFFFFF;
-        background: var(--lp-ink);
-        border-block: 1px solid #2D2D32;
-      }
-
-      .lp-preview .lp-kicker { color: #FF5A75; }
-
-      .lp-preview h2 {
-        margin: 0 0 14px;
-        font-size: clamp(28px, 3.6vw, 40px);
-        line-height: 1.12;
-        letter-spacing: 0;
-        font-weight: 800;
-      }
-
-      .lp-preview .lp-sub { color: #B8BBC3; }
-
-      .lp-screen-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 34px;
-        align-items: start;
-      }
-
-      .lp-screen-figure {
-        min-width: 0;
-        margin: 0;
-      }
-
-      .lp-screen-shell {
-        width: min(100%, 300px);
-        aspect-ratio: 880 / 1912;
-        margin: 0 auto;
-        overflow: hidden;
-        background: var(--lp-paper);
-        border: 1px solid #36363D;
-        border-radius: 30px;
-        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.3);
-      }
-
-      .lp-screen-shell img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .lp-screen-figure figcaption {
-        width: min(100%, 300px);
-        margin: 18px auto 0;
-      }
-
-      .lp-screen-figure h3 {
-        margin: 0 0 6px;
-        font-size: 18px;
-        letter-spacing: 0;
-        font-weight: 800;
-      }
-
-      .lp-screen-figure p {
-        margin: 0;
-        color: #B8BBC3;
-        font-size: 14px;
-      }
-
-      @media (max-width: 900px) {
-        .lp-screen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .lp-screen-figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
-      }
-
-      @media (max-width: 620px) {
-        .lp-preview { padding: 64px 0 72px; }
-        .lp-screen-grid { grid-template-columns: 1fr; gap: 46px; }
-        .lp-screen-figure:last-child:nth-child(odd) { grid-column: auto; }
-      }
-
-      .lp-kicker {
-        font-size: 13px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--lp-crimson);
-        margin: 0 0 10px;
-      }
-
-      .lp-section h2 {
-        margin: 0 0 14px;
-        font-size: clamp(28px, 3.6vw, 40px);
-        letter-spacing: -0.025em;
-        line-height: 1.12;
-        font-weight: 800;
-      }
-
-      .lp-sub {
-        margin: 0 0 40px;
-        max-width: 640px;
-        color: var(--lp-muted);
-        font-size: 17px;
-      }
-
-      .lp-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .lp-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-      @media (max-width: 860px) {
-        .lp-grid, .lp-grid.two { grid-template-columns: 1fr; }
-      }
-
-      .lp-tile {
-        background: var(--lp-card);
-        border: 1px solid var(--lp-line);
-        border-radius: 16px;
-        padding: 26px;
-      }
-
-      .lp-section.alt .lp-tile { background: var(--lp-paper); }
-
-      .lp-step-num {
-        display: inline-grid;
-        place-items: center;
-        width: 34px; height: 34px;
-        border-radius: 10px;
-        background: var(--lp-mist);
-        color: var(--lp-crimson-dark);
-        font-weight: 800;
-        font-size: 15px;
-        margin-bottom: 14px;
-      }
-
-      .lp-tile h3 {
-        margin: 0 0 8px;
-        font-size: 18.5px;
-        letter-spacing: -0.015em;
-        font-weight: 800;
-      }
-
-      .lp-tile p {
-        margin: 0;
-        color: var(--lp-muted);
-        font-size: 15px;
-      }
-
-      .lp-global-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 36px;
-        margin: 6px 0 34px;
-        padding-top: 28px;
-        border-top: 1px solid var(--lp-line);
-      }
-
-      .lp-global-grid h3 {
-        margin: 0 0 8px;
-        font-size: 18.5px;
-        font-weight: 800;
-      }
-
-      .lp-global-grid p,
-      .lp-language-note {
-        margin: 0;
-        color: var(--lp-muted);
-        font-size: 15px;
-      }
-
-      .lp-language-list {
-        list-style: none;
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        margin: 0 0 18px;
-        padding: 0;
-        border-top: 1px solid var(--lp-line);
-      }
-
-      .lp-language-list li {
-        padding: 12px 8px 12px 0;
-        border-bottom: 1px solid var(--lp-line);
-        font-size: 14px;
-        font-weight: 700;
-      }
-
-      @media (max-width: 720px) {
-        .lp-global-grid { grid-template-columns: 1fr; gap: 24px; }
-        .lp-language-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      }
-
-      /* ---------- Shared / never shared ---------- */
-      .lp-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        gap: 12px;
-      }
-
-      .lp-list li {
-        display: flex;
-        gap: 11px;
-        align-items: flex-start;
-        font-size: 15px;
-        color: var(--lp-ink);
-      }
-
-      .lp-list .ico {
-        flex: none;
-        width: 22px; height: 22px;
-        border-radius: 50%;
-        display: inline-grid;
-        place-items: center;
-        font-size: 11px;
-        font-weight: 800;
-        margin-top: 1px;
-      }
-
-      .lp-list .ico.yes { background: var(--lp-ok-soft); color: var(--lp-ok); }
-      .lp-list .ico.no { background: var(--lp-mist); color: var(--lp-crimson-dark); }
-
-      .lp-tile .lp-tag {
-        display: inline-block;
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        margin-bottom: 16px;
-        padding: 5px 12px;
-        border-radius: 999px;
-      }
-
-      .lp-tag.shared { background: var(--lp-ok-soft); color: var(--lp-ok); }
-      .lp-tag.never { background: var(--lp-mist); color: var(--lp-crimson-dark); }
-
-      /* ---------- Honesty strip ---------- */
-      .lp-not {
-        border-radius: 18px;
-        border: 1px solid var(--lp-line);
-        background: var(--lp-card);
-        padding: 34px;
-      }
-
-      .lp-not h3 {
-        margin: 0 0 10px;
-        font-size: 22px;
-        letter-spacing: -0.02em;
-        font-weight: 800;
-      }
-
-      .lp-not p { margin: 0; color: var(--lp-muted); font-size: 15.5px; max-width: 760px; }
-
-      /* ---------- FAQ ---------- */
-      .lp-faq { max-width: 760px; margin-top: 34px; }
-
-      .lp-faq details {
-        background: var(--lp-card);
-        border: 1px solid var(--lp-line);
-        border-radius: 14px;
-        padding: 20px 24px;
-        margin-bottom: 12px;
-      }
-
-      .lp-faq summary {
-        cursor: pointer;
-        font-size: 16.5px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        list-style: none;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 14px;
-      }
-
-      .lp-faq summary::-webkit-details-marker { display: none; }
-
-      .lp-faq summary::after {
-        content: "+";
-        font-size: 21px;
-        font-weight: 600;
-        color: var(--lp-muted);
-        transition: transform 0.18s ease;
-      }
-
-      .lp-faq details[open] summary::after { transform: rotate(45deg); }
-
-      .lp-faq details p {
-        margin: 12px 0 0;
-        color: var(--lp-muted);
-        font-size: 15px;
-      }
-
-      /* ---------- Download ---------- */
-      .lp-download {
-        text-align: center;
-        padding: 96px 0;
-      }
-
-      .lp-download .lp-badges { justify-content: center; }
-      .lp-download h2 {
-        margin: 0 0 14px;
-        font-size: clamp(28px, 3.6vw, 40px);
-        letter-spacing: -0.025em;
-        line-height: 1.12;
-        font-weight: 800;
-      }
-      .lp-download .lp-sub { margin-inline: auto; }
-
-      /* ---------- Footer ---------- */
-      .lp-footer {
-        border-top: 1px solid var(--lp-line);
-        background: var(--lp-card);
-        padding: 44px 0 52px;
-        font-size: 14px;
-        color: var(--lp-muted);
-      }
-
-      .lp-footer .cols {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 28px;
-        margin-bottom: 26px;
-      }
-
-      .lp-footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
-
-      .lp-footer a { color: var(--lp-ink); text-decoration: none; font-weight: 600; }
-      .lp-footer a:hover { text-decoration: underline; }
-
-      .lp-footer .fine {
-        border-top: 1px solid var(--lp-line);
-        padding-top: 22px;
-        font-size: 13px;
-        max-width: 760px;
-      }
-    </style>
+    <link rel="stylesheet" href="./home.css">
+    <script src="./home.js" defer></script>
   </head>
-  <body class="lp">
-    <header class="lp-header">
-      <div class="wrap">
-        <a class="lp-brand" href="./index.html" aria-label="HardBeet home">
-          <svg width="30" height="30" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#E9163D"/><path d="M614 123L256 553H481L389 922L788 410H563L614 123Z" fill="#050608"/></svg>
-          <strong>HardBeet</strong>
+  <body id="top">
+    <svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="bolt" viewBox="0 0 1024 1024">
+        <rect width="1024" height="1024" rx="224" fill="#E9163D"/>
+        <path d="M614 123L256 553H481L389 922L788 410H563L614 123Z" fill="#050608"/>
+      </symbol>
+      <!-- Lucide 1.16.0, see assets/lucide-LICENSE.txt -->
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+      <symbol id="i-map-pin-off" viewBox="0 0 24 24"><path d="M12.75 7.09a3 3 0 0 1 2.16 2.16"/><path d="M17.072 17.072c-1.634 2.17-3.527 3.912-4.471 4.727a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 1.432-4.568"/><path d="m2 2 20 20"/><path d="M8.475 2.818A8 8 0 0 1 20 10c0 1.183-.31 2.377-.81 3.533"/><path d="M9.13 9.13a3 3 0 0 0 3.74 3.74"/></symbol>
+      <symbol id="i-lock-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol>
+      <symbol id="i-hand-heart" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-clock-3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="wordmark" href="#top" aria-label="HardBeet home">
+          <svg aria-hidden="true"><use href="#bolt"/></svg>HardBeet
         </a>
-        <nav class="lp-nav" aria-label="Main">
+        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+        <nav id="nav" aria-label="Main">
           <a href="#how">How it works</a>
-          <a href="#preview">App preview</a>
-          <a href="#languages">Languages</a>
           <a href="#approach">Privacy</a>
+          <a href="#languages">Languages</a>
           <a href="#faq">FAQ</a>
-          <a class="lp-cta" href="#download">Get the app</a>
         </nav>
+        <a class="cta" href="#download">Get the app <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
       </div>
     </header>
 
-    <main>
-      <section class="lp-hero">
-        <div class="wrap">
-          <div>
-            <span class="lp-eyebrow">Available now · iOS &amp; Android</span>
-            <h1>Know when to reach out, <em>without watching someone.</em></h1>
-            <p class="lp-lede">
-              A daily check-in agreement between independent loved ones. Share
-              one way or with each other, coordinate who plans to reach out,
-              and keep location out of it. HardBeet never receives your device
-              location.
-            </p>
-            <div class="lp-badges" aria-label="App store availability">
-              <a class="lp-badge" href="https://apps.apple.com/app/id6790265422" aria-label="Download HardBeet on the App Store">
+    <main id="main">
+      <section class="opening" aria-labelledby="headline">
+        <div class="portraits" aria-hidden="true">
+          <picture class="current" data-name="Mom" data-time="8:42 AM">
+            <source media="(max-width: 740px)" srcset="./assets/coast-mobile.webp">
+            <img src="./assets/coast.webp" fetchpriority="high" alt="">
+          </picture>
+          <picture data-name="Dad" data-time="9:15 AM">
+            <source media="(max-width: 740px)" srcset="./assets/lake-mobile.webp">
+            <img src="./assets/lake.webp" fetchpriority="low" alt="">
+          </picture>
+          <picture data-name="Mia" data-time="10:08 AM">
+            <source media="(max-width: 740px)" srcset="./assets/trail-mobile.webp">
+            <img src="./assets/trail.webp" fetchpriority="low" alt="">
+          </picture>
+        </div>
+        <div class="wrap opening-inner">
+          <div class="intro">
+            <h1 id="headline">Daily check-ins<br><em>for loved ones.</em></h1>
+            <p>Share a daily check-in with one tap. If you miss it, HardBeet can let loved ones know when to reach out. No location tracking.</p>
+            <div class="stores">
+              <a class="badge" href="https://apps.apple.com/app/id6790265422" aria-label="Download HardBeet on the App Store">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.28 2.47-4.35-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.94 3.6 2.88 1.44-.06 1.99-.93 3.73-.93 1.74 0 2.23.93 3.76.9 1.55-.03 2.53-1.41 3.48-2.8 1.09-1.61 1.54-3.16 1.57-3.24-.03-.02-3-1.15-3.02-4.59zM14.16 4.06c.8-.96 1.33-2.3 1.18-3.64-1.14.05-2.53.76-3.35 1.72-.73.85-1.38 2.21-1.21 3.52 1.28.1 2.58-.65 3.38-1.6z"/></svg>
                 <span class="lines"><small>Download on the</small><span>App Store</span></span>
               </a>
-              <a class="lp-badge" href="https://play.google.com/store/apps/details?id=app.hardbeet.mobile" aria-label="Get HardBeet on Google Play">
-                <svg width="22" height="24" viewBox="0 0 24 26" fill="currentColor" aria-hidden="true"><path d="M1.57.62A2.02 2.02 0 0 0 1 2.05v21.9c0 .56.22 1.06.57 1.43l.09.08L13.93 13.2v-.28L1.66.54l-.09.08z"/><path d="M18.02 17.29l-4.09-4.1v-.28l4.09-4.09.09.05 4.85 2.76c1.39.78 1.39 2.07 0 2.86l-4.85 2.75-.09.05z" opacity=".8"/><path d="M18.11 17.24l-4.18-4.18L1.57 25.38c.46.48 1.21.54 2.06.06l14.48-8.2" opacity=".6"/><path d="M18.11 8.87L3.63.67C2.78.19 2.03.25 1.57.73l12.36 12.33 4.18-4.19z" opacity=".9"/></svg>
-                <span class="lines"><small>Get it on</small><span>Google Play</span></span>
+              <a class="badge" href="https://play.google.com/store/apps/details?id=app.hardbeet.mobile" aria-label="Get HardBeet on Google Play">
+                <svg width="22" height="24" viewBox="0 0 24 26" fill="#42a5f5" aria-hidden="true"><path d="M1.57.62A2.02 2.02 0 0 0 1 2.05v21.9c0 .56.22 1.06.57 1.43l.09.08L13.93 13.2v-.28L1.66.54l-.09.08z"/><path d="M18.02 17.29l-4.09-4.1v-.28l4.09-4.09.09.05 4.85 2.76c1.39.78 1.39 2.07 0 2.86l-4.85 2.75-.09.05z" fill="#fabc04"/><path d="M18.11 17.24l-4.18-4.18L1.57 25.38c.46.48 1.21.54 2.06.06l14.48-8.2" fill="#ea4335"/><path d="M18.11 8.87L3.63.67C2.78.19 2.03.25 1.57.73l12.36 12.33 4.18-4.19z" fill="#34a853"/></svg>
+                <span class="lines"><small>GET IT ON</small><span>Google Play</span></span>
               </a>
-              <p class="lp-soon-note">
-                Free to download and use. Questions? Email
-                <a href="mailto:support@gethardbeet.com">support@gethardbeet.com</a>.
-              </p>
             </div>
+            <a class="try" href="#how"><span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>Try a check-in</a>
           </div>
-
-          <div class="lp-phones" aria-hidden="true">
-            <div class="lp-phone back">
-              <div class="screen">
-                <div class="lp-statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
-                <div class="lp-appbar">
-                  <h3>Loved ones</h3>
-                  <p>People you follow</p>
-                </div>
-                <div class="lp-card">
-                  <div class="row">
-                    <span class="lp-person">
-                      <span class="lp-avatar">M</span>
-                      <span><b>Mom</b></span>
-                    </span>
-                    <span class="lp-pill ok">✓ Checked in today</span>
-                  </div>
-                  <p class="lp-next">Today's daily check-in was recorded.</p>
-                </div>
-                <div class="lp-card">
-                  <div class="row">
-                    <span class="lp-person">
-                      <span class="lp-avatar">D</span>
-                      <span><b>Dad</b></span>
-                    </span>
-                    <span class="lp-pill ok">✓ Checked in today</span>
-                  </div>
-                  <p class="lp-next">Checked in at 8:12 AM their local time.</p>
-                </div>
-              </div>
+          <div class="stories" role="group" aria-label="Example check-ins">
+            <div class="signal" aria-live="polite" aria-atomic="true">
+              <svg class="app-icon" aria-hidden="true"><use href="#bolt"/></svg>
+              <span><strong id="person">Mom checked in</strong><span id="stamp">Today at 8:42 AM</span></span>
+              <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
             </div>
-
-            <div class="lp-phone front">
-              <div class="screen">
-                <div class="lp-statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
-                <div class="lp-appbar">
-                  <h3>Daily check-in</h3>
-                  <p>A simple daily signal for people you approve.</p>
-                </div>
-                <div class="lp-card">
-                  <div class="row">
-                    <h4>My check-in</h4>
-                    <span class="lp-chip">Reminder 2:00 PM</span>
-                  </div>
-                  <div class="lp-checkin-btn">I'm here today</div>
-                  <p class="lp-caption">
-                    Maya can see whether you checked in today. She cannot see
-                    your location, messages, calls, photos, app history, or
-                    health details.
-                  </p>
-                </div>
-                <div class="lp-card">
-                  <div class="row">
-                    <h4>Sharing agreement</h4>
-                    <span class="lp-chip">Pause anytime</span>
-                  </div>
-                  <p class="lp-next">You each choose what to share, and either person can pause or stop their own direction.</p>
-                </div>
-              </div>
+            <div class="arrows" hidden>
+              <button aria-label="Previous check-in" title="Previous check-in"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <button aria-label="Next check-in" title="Next check-in"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="lp-preview" id="preview">
+      <nav class="benefits wrap" aria-label="HardBeet at a glance">
+        <a href="#download"><svg class="icon" aria-hidden="true"><use href="#i-hand-heart"/></svg>Free to use</a>
+        <a href="#approach"><svg class="icon" aria-hidden="true"><use href="#i-map-pin-off"/></svg>No location tracking</a>
+        <a href="#sharing"><svg class="icon" aria-hidden="true"><use href="#i-lock-keyhole"/></svg>You control sharing</a>
+        <a href="#languages"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>14 languages</a>
+      </nav>
+
+      <section id="how" class="demo band" aria-labelledby="how-heading">
+        <div class="wrap spread">
+          <div class="steps">
+            <p class="kicker">How it works</p>
+            <h2 id="how-heading">A day with <em>HardBeet.</em></h2>
+            <p>In this example, Maya and her daughter Ava have agreed to share Maya’s daily check-in. Maya’s reminder is at 9:00 AM.</p>
+            <div class="choices" role="group" aria-label="Check-in scenarios">
+              <div>
+                <button aria-pressed="true" aria-controls="phone" disabled><span>01</span> <span class="full">A regular morning</span><span class="short">Check in</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <p>Maya taps “I’m here today.” Ava can see the check-in and its time in the app.</p>
+              </div>
+              <div id="late">
+                <button aria-pressed="false" aria-controls="phone" disabled><span>02</span> <span class="full">A missed check-in</span><span class="short">Missed</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <p>HardBeet tries to remind Maya first. If she still hasn’t checked in by 10:00 AM, it tries to notify Ava. Delivery depends on permissions, settings and connectivity.</p>
+              </div>
+              <div>
+                <button aria-pressed="false" aria-controls="phone" disabled><span>03</span> <span class="full">A break from sharing</span><span class="short">Pause</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <p>Maya can pause sharing for 24 hours or 7 days. Ava sees the pause instead of check-in times and won’t get missed check-in alerts during the break.</p>
+              </div>
+            </div>
+            <a class="more" href="#preview">View app screens <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+          </div>
+          <div class="device-area" hidden>
+            <div id="phone" class="device" role="group" aria-label="Interactive check-in example">
+              <div class="earpiece" aria-hidden="true"></div>
+              <div class="demo-bar"><svg aria-hidden="true"><use href="#bolt"/></svg>HardBeet</div>
+              <div role="status" aria-atomic="true" id="example">
+                <div class="demo-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock-3"/></svg></div>
+                <p id="perspective"></p>
+                <h3 id="state"></h3>
+                <div class="demo-time"><svg class="icon" aria-hidden="true"><use href="#i-clock-3"/></svg><span id="time"></span></div>
+                <p id="explain"></p>
+              </div>
+              <button class="action"></button>
+              <button class="restart"><svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Start over</button>
+            </div>
+            <small>Demo only. No check-ins or messages are sent.</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" class="wrap spread band">
+        <img class="pair" src="./assets/together.webp" width="1254" height="1254" alt="Two women laughing together on a coastal walk" loading="lazy">
+        <div>
+          <p class="kicker">Privacy</p>
+          <h2>Stay close.<br><em>Keep your space.</em></h2>
+          <p>HardBeet never asks for your location. Your messages, calls, contacts, photos, app history and health details stay private.</p>
+          <details id="sharing">
+            <summary>Who can see my check-in? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Invite someone with a link or code. They review the agreement before sharing starts. You can share one way, or both choose to share. Either person can pause or stop their own sharing.</p>
+          </details>
+          <details>
+            <summary>What do loved ones see? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Approved people can see your name, daily reminder time, whether you checked in and when. Times are shown in your local time. When you pause, they see that sharing is paused instead.</p>
+          </details>
+          <a class="more" href="./privacy.html">Read the Privacy Policy <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </section>
+
+      <section id="preview" class="band gallery">
         <div class="wrap">
-          <p class="lp-kicker">Inside HardBeet</p>
-          <h2>A clear view of each day.</h2>
-          <p class="lp-sub">
-            Earlier iPhone previews from August 2026. The next release refines
-            these screens with shorter people lists and clearer message actions.
-          </p>
-          <div class="lp-screen-grid">
-            <figure class="lp-screen-figure">
-              <div class="lp-screen-shell">
-                <img
-                  src="./assets/app-my-checkin.png"
-                  alt="HardBeet My check-in screen showing a completed daily check-in and its recorded time"
-                  width="880"
-                  height="1912"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </div>
-              <figcaption>
-                <h3>One clear daily action</h3>
-                <p>A completed check-in is easy to recognize and time-stamped.</p>
-              </figcaption>
+          <p class="kicker">App preview</p>
+          <h2>Inside <em>HardBeet.</em></h2>
+          <div class="screen-choices" role="group" aria-label="App screens" hidden>
+            <button aria-pressed="true">Invite</button>
+            <button aria-pressed="false">Check in</button>
+            <button aria-pressed="false">Loved ones</button>
+          </div>
+          <div class="screens">
+            <figure>
+              <a href="./assets/app-connect.png" aria-label="Enlarge: Choose who shares" title="Enlarge screenshot">
+                <img src="./assets/app-connect.png" alt="Add someone: one-way and mutual sharing options" width="880" height="1912" loading="lazy">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+              </a>
+              <figcaption>Choose who shares</figcaption>
             </figure>
-            <figure class="lp-screen-figure">
-              <div class="lp-screen-shell">
-                <img
-                  src="./assets/app-loved-ones.png"
-                  alt="HardBeet Loved ones screen showing checked-in, overdue, and paused daily check-in states"
-                  width="880"
-                  height="1912"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </div>
-              <figcaption>
-                <h3>Each person at a glance</h3>
-                <p>Check-in status, local time, and one calm suggested next step.</p>
-              </figcaption>
+            <figure>
+              <a href="./assets/app-my-checkin.png" aria-label="Enlarge: Check in for today" title="Enlarge screenshot">
+                <img src="./assets/app-my-checkin.png" alt="My check-in: a completed daily check-in with the recorded time" width="880" height="1912" loading="lazy">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+              </a>
+              <figcaption>Check in for today</figcaption>
             </figure>
-            <figure class="lp-screen-figure">
-              <div class="lp-screen-shell">
-                <img
-                  src="./assets/app-connect.png"
-                  alt="HardBeet Add someone screen with one-way and mutual daily check-in sharing choices"
-                  width="880"
-                  height="1912"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </div>
-              <figcaption>
-                <h3>Sharing starts with agreement</h3>
-                <p>Choose one-way or mutual sharing before creating an invite.</p>
-              </figcaption>
+            <figure>
+              <a href="./assets/app-loved-ones.png" aria-label="Enlarge: See how the day is going" title="Enlarge screenshot">
+                <img src="./assets/app-loved-ones.png" alt="Loved ones: completed, missed and paused check-in examples" width="880" height="1912" loading="lazy">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+              </a>
+              <figcaption>See how the day is going</figcaption>
             </figure>
           </div>
+          <dialog aria-labelledby="screen-title">
+            <div class="viewer">
+              <div class="viewer-bar">
+                <strong id="screen-title"></strong>
+                <button aria-label="Close screenshot" title="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+              </div>
+              <img alt="">
+            </div>
+          </dialog>
+          <small>Example iPhone screens from August 2026. Your version may look different.</small>
         </div>
       </section>
 
-      <section class="lp-section" id="how">
-        <div class="wrap">
-          <p class="lp-kicker">How it works</p>
-          <h2>A clear agreement, not a monitor.</h2>
-          <p class="lp-sub">
-            HardBeet keeps a daily touchpoint between independent adults and the
-            people who care about them — on clear, agreed terms.
-          </p>
-          <div class="lp-grid">
-            <div class="lp-tile">
-              <span class="lp-step-num">1</span>
-              <h3>Check in with one tap</h3>
-              <p>
-                Tap “I'm here today” once a day, at a daily time you choose.
-                That tap is the only thing that creates a check-in.
-              </p>
-            </div>
-            <div class="lp-tile">
-              <span class="lp-step-num">2</span>
-              <h3>Invite people you approve</h3>
-              <p>
-                Share an invite link or fallback code with someone you trust.
-                The agreement shows who shares with whom, what is visible,
-                daily timing, alert behavior, and how either person can pause
-                or leave. Sharing can be one-way or mutual.
-              </p>
-            </div>
-            <div class="lp-tile">
-              <span class="lp-step-num">3</span>
-              <h3>They see today's signal</h3>
-              <p>
-                Approved loved ones see whether today's check-in happened. Times
-                are labeled in the check-in person's local time. Nothing beyond
-                the agreement is shared.
-              </p>
-            </div>
+      <section id="languages" class="wrap band spread">
+        <div>
+          <p class="kicker">14 languages</p>
+          <h2>A familiar hello,<br><em>wherever you are.</em></h2>
+          <p>HardBeet starts in your phone’s language when supported. Change it in the app whenever you like. Each person’s check-in time stays in their own local time.</p>
+        </div>
+        <div class="translator" hidden>
+          <label for="locale">Check-in preview</label>
+          <div class="select">
+            <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+            <select id="locale">
+                <option value="en" data-phrase="I'm here today">English</option>
+                <option value="nl" data-phrase="Ik ben er vandaag">Nederlands (Dutch)</option>
+                <option value="fil" data-phrase="Narito ako ngayong araw">Filipino</option>
+                <option value="fr" data-phrase="Je suis là aujourd'hui">Français (French)</option>
+                <option value="de" data-phrase="Ich bin heute da">Deutsch (German)</option>
+                <option value="hi" data-phrase="मैं आज यहाँ हूँ">हिन्दी (Hindi)</option>
+                <option value="id" data-phrase="Saya hadir hari ini">Bahasa Indonesia (Indonesian)</option>
+                <option value="ko" data-phrase="오늘 체크인하기">한국어 (Korean)</option>
+                <option value="zh-Hans" data-phrase="我今天已签到">简体中文 (Simplified Chinese)</option>
+                <option value="es" data-phrase="Estoy aquí hoy">Español (Spanish)</option>
+                <option value="th" data-phrase="ฉันเช็กอินวันนี้">ไทย (Thai)</option>
+                <option value="tr" data-phrase="Bugün buradayım">Türkçe (Turkish)</option>
+                <option value="ur" data-phrase="آج میں حاضر ہوں">اردو (Urdu)</option>
+                <option value="vi" data-phrase="Tôi có mặt hôm nay">Tiếng Việt (Vietnamese)</option>
+            </select>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
           </div>
-        </div>
-      </section>
-
-      <section class="lp-section alt" id="languages">
-        <div class="wrap">
-          <p class="lp-kicker">Across borders</p>
-          <h2>Use HardBeet in the language of your phone.</h2>
-          <p class="lp-sub">
-            HardBeet starts with your phone language when it is supported. You
-            can choose another language at any time without changing the
-            language of your device.
-          </p>
-          <div class="lp-global-grid">
-            <div>
-              <h3>Built for families in different countries</h3>
-              <p>
-                Each person's check-in and reminder times stay labeled in that
-                person's own local time, which keeps the daily routine clear
-                without sharing where anyone is.
-              </p>
-            </div>
-            <div>
-              <h3>Simple email sign-in</h3>
-              <p>
-                HardBeet sends a six-digit code by email, so there is no password
-                to create or remember. Your email address is not shown to people
-                you connect with.
-              </p>
-            </div>
-          </div>
-          <ul class="lp-language-list" aria-label="In-app languages">
-            <li>Dutch</li>
-            <li>English</li>
-            <li>Filipino</li>
-            <li>French</li>
-            <li>German</li>
-            <li>Hindi</li>
-            <li>Indonesian</li>
-            <li>Korean</li>
-            <li>Simplified Chinese</li>
-            <li>Spanish</li>
-            <li>Thai</li>
-            <li>Turkish</li>
-            <li>Urdu</li>
-            <li>Vietnamese</li>
-          </ul>
-          <p class="lp-language-note">
-            The Privacy Policy, Terms of Service, and account-deletion pages are
-            currently provided in English.
-          </p>
-        </div>
-      </section>
-
-      <section class="lp-section" id="late">
-        <div class="wrap">
-          <p class="lp-kicker">When a day slips</p>
-          <h2>Gentle first. Always.</h2>
-          <p class="lp-sub">
-            Life happens — travel, rest, a phone left in another room. HardBeet
-            is built to stay calm about it.
-          </p>
-          <div class="lp-grid">
-            <div class="lp-tile">
-              <h3>Your reminder</h3>
-              <p>
-                If your daily time passes without a check-in, HardBeet first
-                attempts to send your reminder.
-              </p>
-            </div>
-            <div class="lp-tile">
-              <h3>When followers may be notified</h3>
-              <p>
-                If there's still no check-in an hour after your daily time,
-                HardBeet attempts to send approved loved ones one clear
-                notification, subject to their notification settings and push
-                delivery.
-              </p>
-            </div>
-            <div class="lp-tile">
-              <h3>One person can plan to reach out</h3>
-              <p>
-                After the one-hour grace period, one approved follower can say
-                “I'll reach out.” Other eligible followers see an anonymous
-                plan for up to 30 minutes, reducing duplicate calls without
-                revealing who created it.
-              </p>
-            </div>
-            <div class="lp-tile">
-              <h3>Pause when you mean to be quiet</h3>
-              <p>
-                Traveling, resting, or intentionally offline? Pause one
-                agreement for 24 hours or 7 days, or pause all sharing. Other
-                agreements stay independent, and no missed-check-in notification
-                is sent for a paused direction.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="lp-section alt" id="approach">
-        <div class="wrap">
-          <p class="lp-kicker">Private by design</p>
-          <h2>They see a small daily signal. Not your life.</h2>
-          <p class="lp-sub">
-            No surveillance, no live map, no activity feed. The agreement is
-            plain about what's shared — and what never is.
-          </p>
-          <div class="lp-grid two">
-            <div class="lp-tile">
-              <span class="lp-tag shared">Shared</span>
-              <ul class="lp-list">
-                <li><span class="ico yes">✓</span>Whether your daily check-in happened today</li>
-                <li><span class="ico yes">✓</span>Your chosen daily reminder time, labeled as your local time</li>
-                <li><span class="ico yes">✓</span>When sharing is paused, so no one is surprised</li>
-                <li><span class="ico yes">✓</span>An anonymous temporary reach-out plan after an eligible missed check-in</li>
-              </ul>
-            </div>
-            <div class="lp-tile">
-              <span class="lp-tag never">Never shared</span>
-              <ul class="lp-list">
-                <li><span class="ico no">✕</span>Device location — HardBeet never requests or receives it</li>
-                <li><span class="ico no">✕</span>Messages, calls, photos, contacts, or app history</li>
-                <li><span class="ico no">✕</span>Health details of any kind</li>
-                <li><span class="ico no">✕</span>Private phone activity — only your tap creates a check-in</li>
-                <li><span class="ico no">✕</span>Who created another follower's plan, or any contact or safety outcome</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="lp-section" id="not">
-        <div class="wrap">
-          <div class="lp-not">
-            <h3>What HardBeet is not</h3>
-            <p>
-              HardBeet is not an emergency response service, a medical monitor,
-              or proof that someone is safe. Notifications are best effort and
-              depend on phones and networks. If someone may need urgent help,
-              contact local services or another real-world support channel
-              directly.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="lp-section alt" id="faq">
-        <div class="wrap">
-          <p class="lp-kicker">FAQ</p>
-          <h2>Fair questions.</h2>
-          <div class="lp-faq">
-            <details>
-              <summary>Does HardBeet share my location?</summary>
-              <p>
-                No. HardBeet never requests location permission and never
-                receives your device location. Approved loved ones see only
-                the check-in agreement details described above.
-              </p>
-            </details>
-            <details>
-              <summary>What happens if I miss a check-in?</summary>
-              <p>
-                HardBeet attempts your reminder first. If there's still no
-                check-in one hour after your daily time, it attempts a single
-                notification to approved loved ones who have notifications
-                available. Notifications are best effort and should never
-                replace real-world contact.
-              </p>
-            </details>
-            <details>
-              <summary>What does “I'll reach out” tell other followers?</summary>
-              <p>
-                Only that another approved follower has a temporary plan and
-                when it expires. HardBeet does not identify that follower or
-                record who was contacted, messages, delivery, replies,
-                resolution, or whether anyone is safe.
-              </p>
-            </details>
-            <details>
-              <summary>Who can see my check-in?</summary>
-              <p>
-                Only people you invite and approve. Each connection starts with
-                a plain-language agreement, and you can pause or stop sharing at
-                any time from the app.
-              </p>
-            </details>
-            <details>
-              <summary>Can followers quiet notifications overnight?</summary>
-              <p>
-                Yes. Followers can quiet overnight notifications or hold them
-                until morning. Permission, network, and phone settings still affect
-                how and when a notification is presented.
-              </p>
-            </details>
-            <details>
-              <summary>What languages does HardBeet support?</summary>
-              <p>
-                The app offers Dutch, English, Filipino, French, German, Hindi,
-                Indonesian, Korean, Simplified Chinese, Spanish, Thai, Turkish,
-                Urdu, and Vietnamese. It follows your phone language by default,
-                and you can change it inside HardBeet. Legal documents are
-                currently provided in English.
-              </p>
-            </details>
-            <details>
-              <summary>Is HardBeet free?</summary>
-              <p>
-                Yes. HardBeet is free to download and use, with no subscription
-                or in-app purchases.
-              </p>
-            </details>
-            <details>
-              <summary>How do I delete my account?</summary>
-              <p>
-                From Settings → Privacy and account → Delete account, or by
-                following the steps on our
-                <a href="./delete-account.html">account deletion page</a>.
-                Deletion removes your account and associated personal data.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="lp-download" id="download">
-        <div class="wrap">
-          <p class="lp-kicker">Get HardBeet</p>
-          <h2>Available on iOS and Android.</h2>
-          <p class="lp-sub">
-            Download HardBeet for free and start a daily check-in agreement
-            with someone you trust.
-          </p>
-          <div class="lp-badges" aria-label="App store availability">
-            <a class="lp-badge" href="https://apps.apple.com/app/id6790265422" aria-label="Download HardBeet on the App Store">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.28 2.47-4.35-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.94 3.6 2.88 1.44-.06 1.99-.93 3.73-.93 1.74 0 2.23.93 3.76.9 1.55-.03 2.53-1.41 3.48-2.8 1.09-1.61 1.54-3.16 1.57-3.24-.03-.02-3-1.15-3.02-4.59zM14.16 4.06c.8-.96 1.33-2.3 1.18-3.64-1.14.05-2.53.76-3.35 1.72-.73.85-1.38 2.21-1.21 3.52 1.28.1 2.58-.65 3.38-1.6z"/></svg>
-              <span class="lines"><small>Download on the</small><span>App Store</span></span>
-            </a>
-            <a class="lp-badge" href="https://play.google.com/store/apps/details?id=app.hardbeet.mobile" aria-label="Get HardBeet on Google Play">
-              <svg width="22" height="24" viewBox="0 0 24 26" fill="currentColor" aria-hidden="true"><path d="M1.57.62A2.02 2.02 0 0 0 1 2.05v21.9c0 .56.22 1.06.57 1.43l.09.08L13.93 13.2v-.28L1.66.54l-.09.08z"/><path d="M18.02 17.29l-4.09-4.1v-.28l4.09-4.09.09.05 4.85 2.76c1.39.78 1.39 2.07 0 2.86l-4.85 2.75-.09.05z" opacity=".8"/><path d="M18.11 17.24l-4.18-4.18L1.57 25.38c.46.48 1.21.54 2.06.06l14.48-8.2" opacity=".6"/><path d="M18.11 8.87L3.63.67C2.78.19 2.03.25 1.57.73l12.36 12.33 4.18-4.19z" opacity=".9"/></svg>
-              <span class="lines"><small>Get it on</small><span>Google Play</span></span>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="lp-footer">
-      <div class="wrap">
-        <div class="cols">
-          <a class="lp-brand" href="./index.html" aria-label="HardBeet home">
-            <svg width="26" height="26" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#E9163D"/><path d="M614 123L256 553H481L389 922L788 410H563L614 123Z" fill="#050608"/></svg>
-            <strong>HardBeet</strong>
-          </a>
-          <nav aria-label="Legal pages">
-            <a href="./privacy.html">Privacy Policy</a>
-            <a href="./terms.html">Terms of Service</a>
+          <p class="phrase" aria-live="polite"><bdi id="phrase">I'm here today</bdi></p>
+          <nav aria-label="Documents in the selected language">
+            <a href="./privacy.html">Privacy</a>
+            <a href="./terms.html">Terms</a>
             <a href="./delete-account.html">Delete account</a>
           </nav>
         </div>
-        <div class="cols">
-          <span>Support: <a href="mailto:support@gethardbeet.com">support@gethardbeet.com</a></span>
-          <span>Legal: <a href="mailto:legal@elsebranch.com">legal@elsebranch.com</a></span>
-          <span>Operator: <a href="https://www.elsebranch.com">ElseBranch Inc.</a></span>
+        <noscript><p>Available in Dutch, English, Filipino, French, German, Hindi, Indonesian, Korean, Simplified Chinese, Spanish, Thai, Turkish, Urdu and Vietnamese. Choose a translation on each legal page.</p></noscript>
+      </section>
+
+      <section id="faq" class="wrap band">
+        <div>
+          <p class="kicker">FAQ</p>
+          <h2>Questions?</h2>
+          <a class="more" href="mailto:support@gethardbeet.com">Email support <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         </div>
-        <p class="fine">
-          HardBeet is a daily check-in aid for approved loved ones. It cannot
-          call services for you, read health details, or share live location.
-          If someone may need urgent help, contact local services directly.
-          &copy; 2026 ElseBranch Inc.
-        </p>
+        <div>
+          <details>
+            <summary>Is HardBeet free? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Yes. It’s free to download and use on iPhone and Android. There’s no subscription or in-app purchase.</p>
+          </details>
+          <details>
+            <summary>What if I already have an invitation? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Open your invitation link on your phone. If you need to install HardBeet first, return to the link after installing or choose “I have an invitation” and enter the code. Sign in and review who will share before you accept.</p>
+          </details>
+          <details>
+            <summary>Can I follow someone without sharing back? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Yes. Accept a one-way invitation from someone who wants to share with you. Sharing your own check-in takes separate approval.</p>
+          </details>
+          <details>
+            <summary>What happens if I forget to check in? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>HardBeet tries to remind you at your chosen time. If you haven’t checked in an hour later, it tries to alert approved loved ones. They can silence overnight alerts or hold them until morning. Push notifications aren’t guaranteed.</p>
+          </details>
+          <details>
+            <summary>What does “I’ll reach out” mean? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>After that hour, one approved person can make a plan to call or text. Other eligible people see an anonymous plan for up to 30 minutes. HardBeet doesn’t send a message for you or know if you made contact.</p>
+          </details>
+          <details id="not">
+            <summary>Can I use HardBeet for emergencies? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>No. HardBeet isn’t an emergency response or medical monitoring service. A check-in records a tap, not proof that someone is safe. If someone needs urgent help, contact local emergency services directly.</p>
+          </details>
+          <details>
+            <summary>How do I sign in or delete my account? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Sign in using the six-digit code sent to your email. Use the same email each time to keep your connections. To delete your account, open Settings → Privacy and account → Delete account, or follow the <a href="./delete-account.html">account deletion instructions</a>.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="band" id="download">
+        <svg class="app-icon" aria-hidden="true"><use href="#bolt"/></svg>
+        <h2>Get HardBeet</h2>
+        <p>Free for iPhone and Android. No subscription.</p>
+        <div class="stores">
+          <a class="badge" href="https://apps.apple.com/app/id6790265422" aria-label="Download HardBeet on the App Store">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.28 2.47-4.35-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.49.96 1.39 2.1 2.94 3.6 2.88 1.44-.06 1.99-.93 3.73-.93 1.74 0 2.23.93 3.76.9 1.55-.03 2.53-1.41 3.48-2.8 1.09-1.61 1.54-3.16 1.57-3.24-.03-.02-3-1.15-3.02-4.59zM14.16 4.06c.8-.96 1.33-2.3 1.18-3.64-1.14.05-2.53.76-3.35 1.72-.73.85-1.38 2.21-1.21 3.52 1.28.1 2.58-.65 3.38-1.6z"/></svg>
+            <span class="lines"><small>Download on the</small><span>App Store</span></span>
+          </a>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=app.hardbeet.mobile" aria-label="Get HardBeet on Google Play">
+            <svg width="22" height="24" viewBox="0 0 24 26" fill="#42a5f5" aria-hidden="true"><path d="M1.57.62A2.02 2.02 0 0 0 1 2.05v21.9c0 .56.22 1.06.57 1.43l.09.08L13.93 13.2v-.28L1.66.54l-.09.08z"/><path d="M18.02 17.29l-4.09-4.1v-.28l4.09-4.09.09.05 4.85 2.76c1.39.78 1.39 2.07 0 2.86l-4.85 2.75-.09.05z" fill="#fabc04"/><path d="M18.11 17.24l-4.18-4.18L1.57 25.38c.46.48 1.21.54 2.06.06l14.48-8.2" fill="#ea4335"/><path d="M18.11 8.87L3.63.67C2.78.19 2.03.25 1.57.73l12.36 12.33 4.18-4.19z" fill="#34a853"/></svg>
+            <span class="lines"><small>GET IT ON</small><span>Google Play</span></span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div class="foot-links">
+        <a class="wordmark" href="#top" aria-label="HardBeet home">
+          <svg aria-hidden="true"><use href="#bolt"/></svg>HardBeet
+        </a>
+        <nav aria-label="Legal pages">
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./delete-account.html">Delete account</a>
+        </nav>
       </div>
+      <div class="foot-links">
+        <span>&copy; 2026 <a href="https://www.elsebranch.com">ElseBranch Inc.</a></span>
+        <nav aria-label="Contact">
+          <a href="mailto:support@gethardbeet.com">support@gethardbeet.com</a>
+          <a href="mailto:legal@elsebranch.com">legal@elsebranch.com</a>
+        </nav>
+      </div>
+      <p>HardBeet is a daily check-in aid. It cannot call emergency services, read health details or share live location. Notifications are best effort. If someone may need urgent help, contact local services directly.</p>
     </footer>
   </body>
 </html>
